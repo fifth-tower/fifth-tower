@@ -1,0 +1,14 @@
+[package]
+name = "tower-enigo"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+enigo = { workspace = true, features = ["serde"] }
+tower-winapi.workspace = true
+
+tracing.workspace = true
+
+[dev-dependencies]
+tracing-subscriber.workspace = true

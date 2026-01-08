@@ -1,0 +1,15 @@
+[package]
+name = "tower-reqwest"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+tracing.workspace = true
+serde.workspace = true
+reqwest = { workspace = true, features = ["json"] }
+tower-common.workspace = true
+codee.workspace = true
+base64.workspace = true
+bytes.workspace = true
+paste.workspace = true

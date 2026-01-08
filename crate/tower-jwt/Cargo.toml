@@ -1,0 +1,14 @@
+[package]
+name = "tower-jwt"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+jsonwebtoken = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+tower-common = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tracing-subscriber = { workspace = true, features = ["tracing"] }

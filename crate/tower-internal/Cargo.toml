@@ -1,0 +1,58 @@
+[package]
+name = "tower-internal"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[features]
+dev = ["tower-common/dev"]
+nanoid = ["tower-nanoid"]
+jwt = ["tower-jwt"]
+common = ["tower-common", "nanoid", "web-model"]
+common-rs = ["tower-common-rs"]
+config-model = ["tower-config-model"]
+web-model = ["tower-web-model"]
+management-model = ["tower-management-model"]
+web-hotkey = ["tower-web-hotkey"]
+reqwest = ["tower-reqwest"]
+web = ["tower-web", "reqwest"]
+winapi = ["tower-winapi"]
+enigo = ["tower-enigo", "winapi"]
+
+tauri-web = ["web", "tower-tauri-web", "tauri-model"]
+config-client = ["tower-config-client", "reqwest"]
+server-lib = ["tower-server-lib", "jwt", "reqwest", "server-model"]
+server-model = ["tower-server-model"]
+server-client = ["tower-server-client", "reqwest"]
+script-model = ["tower-script-model"]
+tauri-model = ["tower-tauri-model"]
+project-model = ["tower-project-model"]
+stock-model = ["tower-stock-model"]
+math = ["tower-math"]
+zip = ["common-rs", "tower-common-rs/zip"]
+
+[dependencies]
+tower-script-model = { workspace = true, optional = true }
+tower-project-model = { workspace = true, optional = true }
+tower-tauri-model = { workspace = true, optional = true }
+tower-config-client = { workspace = true, optional = true }
+tower-config-model = { workspace = true, optional = true }
+tower-server-lib = { workspace = true, optional = true }
+tower-server-model = { workspace = true, optional = true }
+tower-server-client = { workspace = true, optional = true }
+tower-common = { workspace = true, optional = true }
+tower-common-rs = { workspace = true, optional = true }
+tower-reqwest = { workspace = true, optional = true }
+tower-nanoid = { workspace = true, optional = true }
+tower-jwt = { workspace = true, optional = true }
+
+tower-web = { workspace = true, optional = true }
+tower-web-hotkey = { workspace = true, optional = true }
+tower-web-model = { workspace = true, optional = true }
+tower-tauri-web = { workspace = true, optional = true }
+tower-management-model = { workspace = true, optional = true }
+tower-stock-model = { workspace = true, optional = true }
+
+tower-winapi = { workspace = true, optional = true }
+tower-enigo = { workspace = true, optional = true }
+tower-math = { workspace = true, optional = true }

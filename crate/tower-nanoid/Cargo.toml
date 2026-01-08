@@ -1,0 +1,24 @@
+[package]
+name = "tower-nanoid"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+rand.workspace = true
+smartstring = { version = "1.0.1", optional = true }
+
+[dev-dependencies]
+cargo-husky = { version = "1", default-features = false, features = [
+    "prepush-hook",
+    "precommit-hook",
+    "postmerge-hook",
+    "run-cargo-test",
+    "run-cargo-check",
+    "run-cargo-clippy",
+    "run-cargo-fmt",
+] }
+doc-comment = "0.3"
+
+[features]
+default = []

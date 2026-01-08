@@ -1,0 +1,10 @@
+[package]
+name = "tower-stock-model"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+rust_decimal = { workspace = true, features = ["serde-with-str"] }
+serde.workspace = true
+tower-common.workspace = true

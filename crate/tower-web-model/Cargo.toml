@@ -1,0 +1,12 @@
+[package]
+name = "tower-web-model"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+leptos.workspace = true
+serde.workspace = true
+leptos_icons.workspace = true
+icondata.workspace = true
+icondata_core.workspace = true

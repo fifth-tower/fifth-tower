@@ -1,0 +1,17 @@
+[package]
+name = "tower-winapi"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_UI_TextServices",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+] }
+tracing.workspace = true
+
+[dev-dependencies]
+tracing-subscriber.workspace = true

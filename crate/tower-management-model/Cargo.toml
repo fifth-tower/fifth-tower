@@ -1,0 +1,9 @@
+[package]
+name = "tower-management-model"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde.workspace = true
+tower-common.workspace = true

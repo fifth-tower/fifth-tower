@@ -1,0 +1,14 @@
+[package]
+name = "tower-macro-derive"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[lib]
+# proc-macro = true
+
+[dependencies]
+# proc-macro = "1"
+# syn = "2"
+# quote = "1"
+# tower-common.workspace = true

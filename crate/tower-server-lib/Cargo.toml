@@ -1,0 +1,28 @@
+[package]
+name = "tower-server-lib"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+tower-jwt.workspace = true
+tower-common.workspace = true
+tower-reqwest.workspace = true
+tower-config-model.workspace = true
+
+actix-web.workspace = true
+actix-cors.workspace = true
+sea-orm = { workspace = true, features = [
+    "sqlx-postgres",
+    "runtime-tokio-rustls",
+    "macros",
+    "debug-print",
+] }
+
+codee.workspace = true
+serde.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+tracing-subscriber = { workspace = true, features = ["tracing"] }
+tokio.workspace = true
+paste.workspace = true

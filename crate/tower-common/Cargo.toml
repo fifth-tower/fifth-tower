@@ -1,0 +1,22 @@
+[package]
+name = "tower-common"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[features]
+dev = []
+
+[dependencies]
+codee = { workspace = true, features = ["bincode_serde"] }
+base64.workspace = true
+serde.workspace = true
+tracing.workspace = true
+tower-nanoid.workspace = true
+tower-web-model.workspace = true
+clap.workspace = true
+
+
+[dev-dependencies]
+tracing-subscriber.workspace = true
+tracing.workspace = true

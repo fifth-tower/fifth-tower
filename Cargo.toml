@@ -1,0 +1,176 @@
+[package]
+name = "tower"
+version.workspace = true
+edition.workspace = true
+
+[workspace]
+members = ["crate/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["gj <gj88@gmail.com>"]
+
+[features]
+default = ["tower-internal/common", "config-model", "web-model"]
+dev = ["tower-internal/dev"]
+
+zip = ["tower-internal/zip"]
+math = ["tower-internal/math"]
+common-rs = ["tower-internal/common-rs"]
+web = ["tower-internal/web"]
+tauri-web = ["tower-internal/tauri-web"]
+jwt = ["tower-internal/jwt"]
+config-model = ["tower-internal/config-model"]
+web-model = ["tower-internal/web-model"]
+web-hotkey = ["tower-internal/web-hotkey"]
+winapi = ["tower-internal/winapi"]
+enigo = ["tower-internal/enigo"]
+reqwest = ["tower-internal/reqwest"]
+config-client = ["tower-internal/config-client"]
+server-lib = ["tower-internal/server-lib"]
+management-model = ["tower-internal/management-model"]
+stock-model = ["tower-internal/stock-model"]
+
+server-model = ["tower-internal/server-model"]
+tauri-model = ["tower-internal/tauri-model"]
+script-model = ["tower-internal/script-model"]
+project-model = ["tower-internal/project-model"]
+
+[dependencies]
+tower-internal = { path = "crate/tower-internal", default-features = false }
+tracing = { version = "0.1", default-features = false, optional = true }
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[dev-dependencies]
+tower-tauri-model.workspace = true
+tower-project-model.workspace = true
+tower-script-model.workspace = true
+tower-config-client.workspace = true
+tower-config-model.workspace = true
+tower-server-lib.workspace = true
+tower-server-model.workspace = true
+tower-server-client.workspace = true
+tower-common.workspace = true
+tower-common-rs.workspace = true
+tower-winapi.workspace = true
+tower-nanoid.workspace = true
+tower-jwt.workspace = true
+tower-web.workspace = true
+tower-web-hotkey.workspace = true
+tower-web-model.workspace = true
+tower-tauri-web.workspace = true
+tower-management-model.workspace = true
+tower-stock-model.workspace = true
+
+
+[workspace.dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tao = "*"
+sea-orm = { version = "1.1", features = [
+    "sqlx-postgres",
+    "runtime-tokio-rustls",
+    "macros",
+    "debug-print",
+] }
+
+actix-web = { version = "4.10" }
+actix-cors = "0.7"
+actix-files = "0.6"
+dotenvy = "0.15.7"
+tracing = "0.1.40"
+tracing-subscriber = { version = "0.3.18", features = ["tracing"] }
+fs_extra = "1.3.0"
+chrono = "0.4"
+semver = "1"
+reqwest = "0.12"
+multimap = "0.10.0"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+codee = { version = "0.3", features = ["bincode_serde"] }
+base64 = "0.22"
+bincode = "1.3"
+bytes = "1"
+rust_decimal = "1.37"
+
+leptos = { version = "0.7", features = ["csr"] }
+leptos_meta = { version = "0.7" }
+leptos_router = { version = "0.7" }
+leptos-use = { version = "0.15.8", features = ["storage", "use_clipboard"] }
+console_error_panic_hook = "0.1"
+log = { version = "0.4" }
+
+leptos-bevy-canvas = { path = "../../rust/leptos/leptos-bevy-canvas" }
+leptos_icons = { version = "0.5" }
+icondata = { version = "0.5", default-features = false, features = [
+    "ant-design-icons",
+] }
+icondata_core.version = "0.1"
+
+clap = { version = "4.5", features = ["derive"] }
+
+jsonwebtoken = { path = "../../rust/auth/jsonwebtoken" }
+image = "0.25.5"
+imageproc = "0.25.0"
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread"] }
+rand = "0.9"
+js-sys = "0.3"
+serde-wasm-bindgen = "0.6"
+send_wrapper = "0.6.0"
+
+wasm-bindgen = "0.2"
+web-sys = { version = "0.3", features = ["Window"] }
+zip = "3.0.0"
+dirs = "6"
+paste = "1.0.14"
+
+proc-macro2 = "1"
+syn = "2"
+quote = "1"
+
+matchbox_socket = "0.12"
+wasm-bindgen-futures = "0.4"
+futures-timer = { version = "3", features = ["wasm-bindgen"] }
+
+
+windows = { version = "0.58" }
+enigo = { version = "0.3.0", features = ["serde"] }
+xcap = "0.6"
+
+tower-tauri-model = { path = "crate/tower-tauri-model" }
+tower-project-model = { path = "crate/tower-project-model" }
+tower-script-model = { path = "crate/tower-script-model" }
+tower-config-client = { path = "crate/tower-config-client" }
+tower-config-model = { path = "crate/tower-config-model" }
+tower-server-lib = { path = "crate/tower-server-lib" }
+tower-server-model = { path = "crate/tower-server-model" }
+tower-server-client = { path = "crate/tower-server-client" }
+tower-common = { path = "crate/tower-common" }
+tower-common-rs = { path = "crate/tower-common-rs" }
+tower-reqwest = { path = "crate/tower-reqwest" }
+tower-winapi = { path = "crate/tower-winapi" }
+tower-enigo = { path = "crate/tower-enigo" }
+tower-nanoid = { path = "crate/tower-nanoid" }
+tower-jwt = { path = "crate/tower-jwt" }
+tower-macro-derive = { path = "crate/tower-macro-derive" }
+
+tower-web = { path = "crate/tower-web" }
+tower-web-hotkey = { path = "crate/tower-web-hotkey" }
+tower-tauri-web = { path = "crate/tower-tauri-web" }
+tower-web-model = { path = "crate/tower-web-model" }
+tower-management-model = { path = "crate/tower-management-model" }
+tower-stock-model = { path = "crate/tower-stock-model" }
+tower-math = { path = "crate/tower-math" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+futures = { version = "0.3", default-features = false }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+futures = "0.3"

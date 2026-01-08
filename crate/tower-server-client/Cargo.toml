@@ -1,0 +1,13 @@
+[package]
+name = "tower-server-client"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+tracing.workspace = true
+tower-server-lib.workspace = true
+tower-server-model.workspace = true
+tower-common.workspace = true
+tower-config-model.workspace = true
+tower-reqwest.workspace = true

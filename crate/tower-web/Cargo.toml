@@ -1,0 +1,20 @@
+[package]
+name = "tower-web"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+leptos.workspace = true
+leptos_icons.workspace = true
+icondata_core.workspace = true
+icondata.workspace = true
+leptos-use = { workspace = true, features = ["storage", "use_clipboard"] }
+js-sys.workspace = true
+
+tower-web-model.workspace = true
+tower-common.workspace = true
+serde.workspace = true
+
+codee.workspace = true
+base64.workspace = true
